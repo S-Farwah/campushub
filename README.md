@@ -59,3 +59,10 @@ run `curl` repeatedly: the hostname shows which VM answered. A browser may keep 
 - Contact messages are only logged on the server that received them; they are not emailed or stored in a database.
 - The site uses plain HTTP and sample data. Do not enter real personal information.
 - VMs, public IPs and load balancers use credit. Delete the resource group after your demo.
+
+
+## Project Objective
+
+CampusHub is a Cloud Computing course project demonstrating
+Git version control, Docker containerization, Jenkins,
+GitHub Actions, and automated deployment to Microsoft Azure.
