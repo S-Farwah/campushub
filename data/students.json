@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S001",
+    "name": "Ayesha Khan",
+    "department": "Computer Science",
+    "semester": 7
+  },
+  {
+    "id": "S002",
+    "name": "Bilal Ahmed",
+    "department": "Software Engineering",
+    "semester": 5
+  },
+  {
+    "id": "S003",
+    "name": "Hina Shah",
+    "department": "Information Technology",
+    "semester": 6
+  },
+  {
+    "id": "S004",
+    "name": "Usman Ali",
+    "department": "Computer Science",
+    "semester": 3
+  },
+  {
+    "id": "S005",
+    "name": "Sana Iqbal",
+    "department": "Electrical Engineering",
+    "semester": 4
+  },
+  {
+    "id": "S006",
+    "name": "Hamza Yousaf",
+    "department": "Software Engineering",
+    "semester": 7
+  }
+]

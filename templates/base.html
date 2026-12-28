@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | CampusHub</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="/">CampusHub</a>
+      <div>
+        {% for url, label in [('/','Home'),('/courses','Courses'),('/announcements','Announcements'),('/students','Students'),('/contact','Contact'),('/status','Cloud status')] %}
+        <a href="{{ url }}" {% if request.path == url %}class="active" aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer>CampusHub, a Cloud Computing semester project. Served by <b>{{ hostname }}</b></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

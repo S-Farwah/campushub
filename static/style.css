@@ -1,0 +1,58 @@
+:root { --ink: #0a0a0a; --muted: #5c5c5c; --line: #e5e5e5; --soft: #f6f6f6; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: "Poppins", "Segoe UI", sans-serif; background: #fff; color: var(--ink); line-height: 1.7; display: flex; flex-direction: column; min-height: 100vh; }
+.wrap { width: min(1100px, 90%); margin: auto; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 24px; }
+h2 { font-size: 1.25rem; }
+main > h2 { margin-top: 48px; }
+header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 0; }
+nav div { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { text-decoration: none; font-size: .9rem; padding: 6px 14px; border-radius: 30px; color: var(--muted); }
+nav a:hover { background: var(--soft); color: var(--ink); }
+nav a.active { background: var(--ink); color: #fff; }
+nav .brand { font-size: 1.35rem; font-weight: 700; color: var(--ink); padding: 0; }
+nav .brand:hover { background: none; }
+main { flex: 1; padding: 40px 0 64px; }
+.hero { background: var(--ink); color: #fff; border-radius: 24px; padding: clamp(32px, 8vw, 88px); }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); max-width: 13ch; }
+.hero p { color: #c9c9c9; margin-bottom: 28px; }
+.btn { display: inline-block; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 40px; padding: 11px 26px; }
+.btn:hover { opacity: .82; }
+.btn:disabled { opacity: .5; }
+.hero .btn { background: #fff; color: var(--ink); border-color: #fff; margin: 0 8px 8px 0; }
+.hero .ghost { background: transparent; color: #fff; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 24px; border-block: 1px solid var(--line); }
+.stats div { padding: 24px 8px; color: var(--muted); }
+.stats strong { display: block; font-size: 2.6rem; line-height: 1.2; color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+.card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; text-decoration: none; }
+.card h2, .card h3 { margin: 6px 0; }
+a.card:hover, a.card:focus-visible, article.card:hover { border-color: var(--ink); }
+.notice { margin-bottom: 16px; }
+small { color: var(--muted); }
+.tag { display: inline-block; font-size: .75rem; font-weight: 500; background: var(--soft); border-radius: 30px; padding: 3px 12px; }
+summary { cursor: pointer; font-weight: 500; }
+input, textarea, select { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #bbb; border-radius: 10px; padding: 11px 14px; }
+input:focus, textarea:focus, select:focus { border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hero :focus-visible { outline-color: #fff; }
+label { font-weight: 500; font-size: .9rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; }
+.tools input, .tools select { flex: 1 1 220px; width: auto; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+th { background: var(--ink); color: #fff; }
+tbody tr:hover { background: var(--soft); }
+tbody tr:last-child td { border: 0; }
+.sort { background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+.sort:focus-visible { outline-color: #fff; }
+form { max-width: 620px; }
+.error { display: block; min-height: 1.7em; font-size: .85rem; font-weight: 600; }
+.success { border: 2px solid var(--ink); border-radius: 10px; padding: 12px 16px; max-width: 620px; }
+footer { background: var(--ink); color: #bbb; text-align: center; font-size: .85rem; padding: 32px 16px; }
+footer b { color: #fff; }

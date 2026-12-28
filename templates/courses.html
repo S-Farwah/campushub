@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Courses</h1>
+<div class="tools">
+  <input id="search" type="search" placeholder="Search courses" aria-label="Search courses">
+  <select id="filter" aria-label="Filter by department">
+    <option value="">All departments</option>
+    {% for v in courses|map(attribute='department')|unique|sort %}<option>{{ v }}</option>{% endfor %}
+  </select>
+</div>
+<p id="count" role="status"></p>
+<div class="grid">
+  {% for c in courses %}
+  <article class="card" data-item data-tag="{{ c.department }}">
+    <span class="tag">{{ c.code }}</span><h2>{{ c.title }}</h2>
+    <details><summary>Details</summary><p>{{ c.description }}</p><p>{{ c.department }}, {{ c.credits }} credit hours</p></details>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

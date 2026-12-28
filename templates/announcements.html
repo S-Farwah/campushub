@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<h1>Announcements</h1>
+<div class="tools">
+  <input id="search" type="search" placeholder="Search announcements" aria-label="Search announcements">
+  <select id="filter" aria-label="Filter by category">
+    <option value="">All categories</option>
+    {% for v in items|map(attribute='category')|unique|sort %}<option>{{ v }}</option>{% endfor %}
+  </select>
+</div>
+<p id="count" role="status"></p>
+{% for a in items %}
+<article class="card notice" data-item data-tag="{{ a.category }}"><span class="tag">{{ a.category }}</span><h2>{{ a.title }}</h2><small>{{ a.date }}</small><p>{{ a.body }}</p></article>
+{% endfor %}
+{% endblock %}

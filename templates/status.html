@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Cloud status{% endblock %}
+{% block content %}
+<h1>Cloud status</h1>
+<div class="grid">
+  <div class="card"><h2>Server</h2><p>{{ hostname }}</p></div>
+  <div class="card"><h2>App process uptime</h2><p>{{ uptime }} minutes</p></div>
+  <div class="card"><h2>Health check</h2><p id="health">Checking...</p></div>
+</div>
+<h2>Load balancing test</h2>
+<p>Send 10 requests and count which server answers each one.</p>
+<button class="btn" id="test">Run test</button>
+<ul id="results" aria-live="polite"></ul>
+{% endblock %}

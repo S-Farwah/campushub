@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Your campus, in one place</h1>
+  <p>Find courses, catch up on news and look up classmates.</p>
+  <a class="btn" href="/courses">Browse courses</a>
+  <a class="btn ghost" href="/students">Find a student</a>
+</section>
+<div class="stats">
+  {% for label, number in stats.items() %}<div><strong>{{ number }}</strong>{{ label }}</div>{% endfor %}
+</div>
+<h2>Latest announcements</h2>
+<div class="grid">
+  {% for a in news %}<a class="card" href="/announcements"><h3>{{ a.title }}</h3><small>{{ a.date }}</small><p>{{ a.body }}</p></a>{% endfor %}
+</div>
+{% endblock %}

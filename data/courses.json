@@ -1,0 +1,37 @@
+[
+  {
+    "code": "CS401",
+    "title": "Cloud Computing",
+    "credits": 3,
+    "description": "Cloud service models, virtual machines and scaling.",
+    "department": "Computer Science"
+  },
+  {
+    "code": "CS302",
+    "title": "Database Systems",
+    "credits": 4,
+    "description": "Data modelling, SQL and transactions.",
+    "department": "Computer Science"
+  },
+  {
+    "code": "CS305",
+    "title": "Computer Networks",
+    "credits": 4,
+    "description": "Protocols, routing and network security basics.",
+    "department": "Information Technology"
+  },
+  {
+    "code": "CS210",
+    "title": "Data Structures",
+    "credits": 4,
+    "description": "Lists, trees, graphs and algorithm analysis.",
+    "department": "Computer Science"
+  },
+  {
+    "code": "SE301",
+    "title": "Software Engineering",
+    "credits": 3,
+    "description": "Requirements, design, testing and teamwork.",
+    "department": "Software Engineering"
+  }
+]

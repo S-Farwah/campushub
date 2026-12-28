@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-20",
+    "title": "Project submissions",
+    "body": "Submit semester projects through your department by the announced deadline.",
+    "category": "Academic"
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Library hours",
+    "body": "The library is open late during the examination period.",
+    "category": "Campus"
+  },
+  {
+    "date": "2026-12-05",
+    "title": "Cloud workshop",
+    "body": "A hands-on cloud deployment workshop will be held in Lab 2.",
+    "category": "Events"
+  }
+]

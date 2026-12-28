@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Student Directory{% endblock %}
+{% block content %}
+<h1>Student Directory</h1>
+<div class="tools">
+  <input id="search" type="search" placeholder="Search by name or ID" aria-label="Search by name or ID">
+  <select id="filter" aria-label="Filter by department">
+    <option value="">All departments</option>
+    {% for v in students|map(attribute='department')|unique|sort %}<option>{{ v }}</option>{% endfor %}
+  </select>
+</div>
+<p id="count" role="status"></p>
+<p>Select a column heading to sort.</p>
+<div class="scroll"><table>
+  <thead><tr>{% for h in ['ID','Name','Department','Semester'] %}<th><button class="sort">{{ h }}</button></th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for s in students %}<tr data-item data-tag="{{ s.department }}"><td>{{ s.id }}</td><td>{{ s.name }}</td><td>{{ s.department }}</td><td>{{ s.semester }}</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}
