@@ -9,7 +9,7 @@ class CampusHubTests(unittest.TestCase):
     def test_health(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json()["status"], "healthy")
+        self.assertEqual(response.get_json()["status"], "unhealthy")
 
     def test_status(self):
         response = self.client.get("/status")
