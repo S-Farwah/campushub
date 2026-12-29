@@ -1,0 +1,77 @@
+
+name: CampusHub CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE_NAME: sfarwah/campushub
+  IMAGE_TAG: gha-${{ github.run_id }}-${{ github.run_attempt }}
+  AZURE_APP: campushub-webapp
+  AZURE_RG: campushub-rg
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: docker build -t $IMAGE_NAME:$IMAGE_TAG .
+
+      - name: Run Automated Tests
+        run: docker run --rm $IMAGE_NAME:$IMAGE_TAG python -m unittest test_app -v
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Push Docker Image
+        run: docker push $IMAGE_NAME:$IMAGE_TAG
+
+      - name: Login to Azure
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+        run: |
+          az login --service-principal \
+            --username "$AZURE_CLIENT_ID" \
+            --password "$AZURE_CLIENT_SECRET" \
+            --tenant "$AZURE_TENANT_ID" \
+            --output none
+
+      - name: Deploy to Azure App Service
+        run: |
+          az webapp sitecontainers update \
+            --name "$AZURE_APP" \
+            --resource-group "$AZURE_RG" \
+            --container-name main \
+            --image "index.docker.io/$IMAGE_NAME:$IMAGE_TAG" \
+            --target-port 5000
+
+          az webapp restart \
+            --name "$AZURE_APP" \
+            --resource-group "$AZURE_RG"
+
+      - name: Verify Deployment
+        run: |
+          HOST=$(az webapp show \
+            --name "$AZURE_APP" \
+            --resource-group "$AZURE_RG" \
+            --query defaultHostName -o tsv)
+
+          curl --fail --retry 20 \
+            --retry-all-errors \
+            --retry-delay 15 \
+            "https://$HOST/health"
