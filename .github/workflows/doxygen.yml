@@ -1,0 +1,37 @@
+
+name: Doxygen Documentation
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  generate-docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Doxygen and Graphviz
+        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+
+      - name: Generate documentation
+        run: |
+          doxygen -g Doxyfile
+          echo "PROJECT_NAME = Software Reengineering" >> Doxyfile
+          echo "RECURSIVE = YES" >> Doxyfile
+          echo "EXTRACT_ALL = YES" >> Doxyfile
+          echo "GENERATE_HTML = YES" >> Doxyfile
+          echo "GENERATE_LATEX = NO" >> Doxyfile
+          echo "HAVE_DOT = YES" >> Doxyfile
+          echo "CALL_GRAPH = YES" >> Doxyfile
+          echo "CALLER_GRAPH = YES" >> Doxyfile
+          echo "SOURCE_BROWSER = YES" >> Doxyfile
+          doxygen Doxyfile
+
+      - name: Upload documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: Doxygen-Documentation
+          path: html/
